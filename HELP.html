@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obi-Wan Importer Help</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #17191c;
+      --panel: #22252a;
+      --panel-2: #2a2e34;
+      --text: #edf0f2;
+      --muted: #b6bec6;
+      --line: #3b424a;
+      --accent: #71b5db;
+      --good: #8cc18a;
+      --warn: #e1bd72;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    header {
+      padding: 42px 24px 34px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #22262b, #17191c 62%);
+    }
+    header div, main { max-width: 980px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 32px; font-weight: 650; }
+    header p { margin: 0; color: var(--muted); font-size: 17px; }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(23, 25, 28, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    nav div {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 11px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 18px;
+    }
+    nav a, a { color: var(--accent); text-decoration: none; }
+    nav a:hover, a:hover { text-decoration: underline; }
+    main { padding: 28px 24px 60px; }
+    section {
+      margin: 0 0 26px;
+      padding: 22px 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    h2 { margin: 0 0 13px; font-size: 22px; }
+    h3 { margin: 22px 0 8px; font-size: 17px; }
+    p, ul, ol { margin-top: 8px; margin-bottom: 10px; }
+    li + li { margin-top: 5px; }
+    code {
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: #141619;
+      color: #f2f4f5;
+      font-family: Consolas, monospace;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px; border: 1px solid var(--line); }
+    th { background: var(--panel-2); }
+    .note, .warning {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--good);
+      background: #1b211c;
+    }
+    .warning { border-left-color: var(--warn); background: #241f17; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Obi-Wan Importer</h1>
+      <p>User guide for Autodesk Maya 2024 on Windows</p>
+    </div>
+  </header>
+  <nav>
+    <div>
+      <a href="#install">Install</a>
+      <a href="#start">Quick start</a>
+      <a href="#levels">Levels</a>
+      <a href="#characters">Characters</a>
+      <a href="#camera">Camera</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
+  <main>
+    <section id="requirements">
+      <h2>Requirements</h2>
+      <ul>
+        <li>Windows 10 or Windows 11, 64-bit.</li>
+        <li>Autodesk Maya 2024.</li>
+        <li>An extracted Xbox disc for <em>Star Wars: Obi-Wan</em>.</li>
+      </ul>
+      <div class="warning">The importer does not download or include game data. You must select your own extracted disc folder.</div>
+    </section>
+
+    <section id="install">
+      <h2>Installation</h2>
+      <h3>Windows installer</h3>
+      <ol>
+        <li>Close Maya.</li>
+        <li>Run the setup file.</li>
+        <li>Accept the default installation folder.</li>
+        <li>Start Maya 2024.</li>
+        <li>Open <strong>Obi-Wan Importer &gt; Open Importer</strong>.</li>
+      </ol>
+      <p>The installer adds the plug-in to your personal Maya modules folder. Administrator access is not required.</p>
+
+      <h3>Portable installation</h3>
+      <ol>
+        <li>Close Maya.</li>
+        <li>Copy <code>ObiWanImporter.mod</code> to <code>Documents\maya\modules</code>.</li>
+        <li>Copy the <code>ObiWanImporter</code> folder beside it.</li>
+        <li>Start Maya 2024.</li>
+      </ol>
+
+      <h3>Uninstall</h3>
+      <p>Use Windows <strong>Settings &gt; Apps &gt; Installed apps</strong>, or the Start-menu uninstall shortcut. For a portable installation, remove both the module file and the <code>ObiWanImporter</code> folder.</p>
+    </section>
+
+    <section id="start">
+      <h2>Quick start</h2>
+      <ol>
+        <li>Open <strong>Obi-Wan Importer &gt; Open Importer</strong>.</li>
+        <li>Click <strong>Browse</strong> and select the root of the extracted disc.</li>
+        <li>Select a level from the list.</li>
+        <li>Leave the desired content options checked.</li>
+        <li>Click <strong>IMPORT WORLD / LEVEL</strong>.</li>
+      </ol>
+      <div class="note">Large levels and first-time texture conversion can take longer than later imports. Keep Maya open until the importer reports completion.</div>
+    </section>
+
+    <section id="levels">
+      <h2>Importing levels</h2>
+      <p>The level browser lists campaign, training, bonus, multiplayer, demo, and cutscene content found in the selected disc folder.</p>
+      <table>
+        <thead><tr><th>Option</th><th>What it includes</th></tr></thead>
+        <tbody>
+          <tr><td>World geometry</td><td>The required level structure.</td></tr>
+          <tr><td>Placed static actors</td><td>Props, objects, and placed characters.</td></tr>
+          <tr><td>Authored water</td><td>Water surfaces present in the selected level.</td></tr>
+          <tr><td>Authored effect previews</td><td>Supported environmental effects and animated surfaces.</td></tr>
+          <tr><td>Materials + baked lightmaps</td><td>Textures, materials, and authored baked lighting.</td></tr>
+          <tr><td>Replace same level</td><td>Removes the previously imported copy of that level before importing it again.</td></tr>
+        </tbody>
+      </table>
+      <p>Options affect the next import. They do not hide or show parts of a level that is already in the scene.</p>
+    </section>
+
+    <section id="characters">
+      <h2>Props, characters, rigs, and animation</h2>
+      <ol>
+        <li>Click <strong>Browse / import any entity or character</strong>.</li>
+        <li>Select a level-linked asset collection.</li>
+        <li>Select an available prop or character.</li>
+        <li>Click <strong>Import selected asset</strong>.</li>
+      </ol>
+      <p>Characters use their imported skeleton, skinning, meshes, and materials. The animation pane groups compatible clips by family and sorts the actions alphabetically.</p>
+      <ul>
+        <li><strong>Apply animation</strong> adds the selected clip to the imported character.</li>
+        <li><strong>Play</strong> starts Maya playback.</li>
+        <li><strong>Stop</strong> stops playback.</li>
+        <li><strong>Clear anim</strong> removes the applied animation and restores the imported bind pose.</li>
+      </ul>
+      <p>Gameplay events and game movement logic are not recreated in Maya.</p>
+    </section>
+
+    <section id="camera">
+      <h2>Review camera and navigation</h2>
+      <ul>
+        <li><strong>Use active</strong> selects the camera in the active Maya viewport.</li>
+        <li><strong>Create camera</strong> creates a dedicated review camera.</li>
+        <li><strong>View</strong> switches the active viewport to the selected review camera.</li>
+        <li><strong>Apply camera clip</strong> applies the displayed near and far clipping values.</li>
+        <li><strong>Auto clip + frame level</strong> frames the imported playable level and chooses suitable clipping values.</li>
+      </ul>
+      <p>Normal Maya orbit, pan, zoom, and frame-selection controls remain available in the viewport.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting</h2>
+      <h3>The Obi-Wan Importer menu is missing</h3>
+      <ul>
+        <li>Confirm that Maya 2024 is being used.</li>
+        <li>Restart Maya after installation.</li>
+        <li>Reinstall the plug-in if the module file or plug-in folder was moved.</li>
+      </ul>
+
+      <h3>The extracted disc folder is rejected</h3>
+      <p>Select the root of the extracted disc, not an individual level or asset folder. The expected game folders must remain together.</p>
+
+      <h3>A level is difficult to see</h3>
+      <p>Use <strong>Auto clip + frame level</strong>. If necessary, create a review camera first, click <strong>View</strong>, and then frame the level.</p>
+
+      <h3>An import is taking a long time</h3>
+      <p>Large scenes contain many meshes, materials, lights, characters, and textures. Wait for the completion message before starting another import.</p>
+
+      <h3>Textures do not appear in the viewport</h3>
+      <p>Enable textured display in the Maya viewport and confirm that <strong>Materials + baked lightmaps</strong> was checked before importing the level.</p>
+
+      <h3>Installing an update fails</h3>
+      <p>Close every Maya window before running the installer. A loaded plug-in cannot be replaced while Maya is using it.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy and game files</h2>
+      <p>Disc data is read and converted locally on your computer. The importer does not upload your game files. Generated texture data remains in your local user folders.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Report a problem through the <a href="https://github.com/janglesworthy/ObiWanImporter/issues">GitHub issue tracker</a>. Include the Maya version, the selected level or character, what you expected, and what happened.</p>
+    </section>
+
+    <footer>
+      Obi-Wan Importer 0.1.0 · Unofficial fan-made utility · No game assets included
+    </footer>
+  </main>
+</body>
+</html>

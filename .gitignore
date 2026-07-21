@@ -1,0 +1,6 @@
+*.exe
+*.zip
+*.sha256
+checksums.txt
+ObiWanImporter.mod
+ObiWanImporter/
