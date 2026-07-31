@@ -1,22 +1,24 @@
 # Obi-Wan Importer for Maya
 
-Obi-Wan Importer is a Windows plug-in for Autodesk Maya 2024 that imports levels, environments, props, characters, rigs, textures, and character animations from an extracted Xbox copy of *Star Wars: Obi-Wan*.
+Obi-Wan Importer is a Windows plug-in for Autodesk Maya 2027.2 that imports levels, environments, props, characters, rigs, textures, and character animations from an extracted Xbox copy of *Star Wars: Obi-Wan*.
 
 The importer does not include game files. You must provide your own legally obtained game data.
 
 ## Requirements
 
 - Windows 10 or Windows 11, 64-bit
-- Autodesk Maya 2024
+- Autodesk Maya 2027.2
 - An extracted Xbox disc for *Star Wars: Obi-Wan*
+
+This build targets Maya API `20270200` and is not binary-compatible with Maya 2024. Maya 2024 users should use the [0.1.0 release](https://github.com/janglesworthy/ObiWanImporter/releases/tag/v0.1.0).
 
 ## Installation
 
 ### Installer
 
 1. Close Maya.
-2. Run `ObiWanImporter-0.1.0-Windows-Maya2024-Setup.exe`.
-3. Start Maya 2024.
+2. Run `ObiWanImporter-0.1.1-Windows-Maya2027.2-Setup.exe`.
+3. Start Maya 2027.2.
 4. Open **Obi-Wan Importer > Open Importer** from Maya's main menu.
 
 The installer uses your personal Maya modules folder and does not require administrator access.
@@ -26,7 +28,7 @@ The installer uses your personal Maya modules folder and does not require admini
 1. Close Maya.
 2. Copy `ObiWanImporter.mod` into `Documents\maya\modules`.
 3. Copy the `ObiWanImporter` folder beside that file.
-4. Start Maya 2024.
+4. Start Maya 2027.2.
 
 The final layout should be:
 
